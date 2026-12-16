@@ -135,7 +135,7 @@ def add_indicators(df):
         (x["EMA20"] > x["EMA50"]) & (x["Close"] > x["EMA20"]) &
         (x["RSI"] >= RSI_MIN) & (x["RSI"] <= RSI_MAX) & (x["ATR"] > 0)
     )
-    x["PREV_SIGNAL"] = x["SIGNAL"].shift(1).fillna(False).astype(bool)
+x["PREV_SIGNAL"] = x["SIGNAL"].shift(1).fillna(False).astype(bool)
     x["PREV_ATR"] = x["ATR"].shift(1)
     x["PREV_STRENGTH"] = (x["EMA20"]/x["EMA50"] - 1).shift(1)
     return x
