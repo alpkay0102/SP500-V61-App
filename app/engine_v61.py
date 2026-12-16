@@ -22,9 +22,16 @@ RSI_PERIOD, ATR_PERIOD = 14, 14
 RSI_MIN, RSI_MAX = 50, 70
 STOP_ATR, TARGET_ATR = 2.0, 4.0
 
-DATA_DIR = Path(os.getenv("DATA_DIR", "/data"))
+
+DATA_DIR = Path(
+    os.getenv(
+        "DATA_DIR",
+        str(Path(__file__).resolve().parent.parent / "data")
+    )
+)
 STATE_PATH = DATA_DIR / "v6_1_state.json"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
+
 
 def _safe_float(value, default=np.nan):
     try:
